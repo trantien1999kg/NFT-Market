@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFT Marketplace</title>
+    <link rel="stylesheet" href="./test2_main.css">
+</head>
+<body>
+
+  <div class="section-add">
+      <h3>Thêm sản phẩm</h3>
+    <form id="addNFT">
+      <div class="grid20">
+      <input id="name" placeholder="Tên :">
+      <input id="price" placeholder="Giá :">
+      </div>
+      <div class="grid20">
+      <select id="selectRarity">
+        <option class="common" value="common">Common</option>
+        <option class="legendary" value="legendary">Legendary</option>
+        <option class="unique" value="unique">Unique</option>
+        <option class="epic" value="epic">Epic</option>
+        <option class="rare" value="rare">Rare</option>\
+    </select>
+      <input id="stock" placeholder="Kho :">
+      
+      </div>
+      <button id="btnAdd">Thêm</button>
+    </form>
+  </div>
+  <div class="container">
+    <div class="section">
+    <h2>Marketplace</h2>
+    <div class="box_search">
+      <input id="searchInput" placeholder="Search item...">
+    </div>  
+    <select id="rarityFilter">
+      <option value="all">All</option>
+      <option value="legendary">Legendary</option>
+      <option value="unique">Unique</option>
+      <option value="epic">Epic</option>
+      <option value="rare">Rare</option>
+      <option value="common">Common</option>
+    </select>
+    <div id="marketList"></div>
+    </div>
+
+    <div class="section">
+      <h2>My Inventory</h2>
+      <div id="inventoryList"></div>
+      <h3 id="inventoryValue"></h3>
+    </div>
+  </div>
+
+    <script src="./test2_main.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+body {
+    font-family: Arial;
+    display: block;
+    padding: 10px 40px;
+    background-color: #1b1b1b;
+    color: white;
+    font-size: 12px;
+    max-height: 100%;
+}
+
+/* Kiểm tra nếu option nào có thuộc tính :checked thì đổi màu thẻ select */
+
+#selectRarity:has(option[value="legendary"]:checked) {
+  color: #cf0;
+  box-shadow: 0 0 10px rgb(204, 255, 0);
+}
+
+#selectRarity:has(option[value="unique"]:checked) {
+  color: rgb(255, 200, 47);
+  box-shadow: 0 0 10px rgb(255, 200, 47);
+}
+
+#selectRarity:has(option[value="epic"]:checked) {
+  color: rgb(179, 47, 255);
+  box-shadow: 0 0 10px rgb(179, 47, 255);
+}
+
+#selectRarity:has(option[value="rare"]:checked) {
+  color: rgb(47, 196, 255);
+  box-shadow: 0 0 10px rgb(47, 196, 255);
+}
+
+#selectRarity:has(option[value="common"]:checked) {
+  color: rgb(255, 255, 255);
+}
+
+.container{
+    width: 100%;
+    display: flex;
+    gap: 4%;
+    margin-top: 20px;
+}
+#id , #name , #price ,#stock{
+  background-color: #1b1b1b;
+    border: 1px solid #cf0;
+    font-size: 13px;
+    padding: 2px;
+    padding-left: 10px !important;
+    color: rgb(255, 255, 255);
+    border-radius: 5px;
+    padding: 2px; 
+}
+#id::placeholder , #name::placeholder ,#price::placeholder,#stock::placeholder{
+  color: rgba(255, 255, 255, 0.623);
+  font-weight: 600;
+}
+.section-add{
+  color: #cf0;
+    border: 2px solid #cf0;
+    border-radius: 10px;
+    padding: 10px;
+}
+.section {
+  width: 47%;
+  border: 2px solid #cf0;
+  border-radius: 10px;
+  padding: 10px;
+  max-height: 100%;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+button {
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1px solid #cf0;
+  background-color: transparent;
+  font-size: 12px;
+  color: #cf0;
+}
+.btn-buy{
+  margin-left: 10px;
+}
+#searchInput{
+  background-color: transparent;
+    border: 1px solid #cf0;
+    font-size: 13px;
+    padding-left: 10px !important;
+    border-radius: 2rem;
+    padding: 5px 10px; 
+    outline: none; 
+    color: rgba(255, 255, 255, 0.411);
+}
+#searchInput:focus{
+    border: 1px solid #cf0;        /* Đổi màu viền thành #cf0 */
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.489); /* Đổ bóng nhẹ cùng tông màu #cf0 */
+
+}
+#searchInput::placeholder{
+  border-color: #cf0;
+  color: rgba(255, 255, 255, 0.627);
+}
+.legendary {
+  color: #cf0;
+  font-size: 13px;
+}
+.unique {
+  color: rgb(255, 200, 47);
+  font-size: 13px;
+}
+.epic {
+  color: rgb(179, 47, 255);
+  font-size: 13px;
+}
+.rare {
+  color: rgb(47, 196, 255);
+  font-size: 13px;
+}
+.common{
+  color: rgba(255, 255, 255, 0.411);
+}
+#inventoryList {
+  height: 70% ; /* Bắt buộc phải có chiều cao */
+  border: 1px dashed #555;
+  margin-top: 10px;
+  padding: 10px;
+  background-color: transparent;
+  border-radius: 5px;
+  overflow-y: auto;
+}
+
+/* Thêm hiệu ứng khi đang kéo vật phẩm lướt qua */
+#inventoryList.drag-over {
+  background-color: #333;
+  border-color: #cf0;
+}
+#rarityFilter{
+  border: 1px solid #cf0;
+  background-color: transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  padding: 2px;
+  color: #cf0;
+  display: flex;
+    outline: none;                 /* Bỏ viền xanh mặc định khi click */
+    cursor: pointer;
+    display: block;
+    width: fit-content;            /* Thu gọn vừa bằng chữ bên trong */
+}
+#rarityFilter option{
+    background-color: #1b1b1b;
+    border: 1px solid #cf0;
+    font-size: 13px;
+    padding: 2px;
+    color: #cf0; 
+}
+#addNFT input, 
+#addNFT select {
+    border: 1px solid #cf0; /* Viền xanh mặc định như bạn nói */
+    transition: all 0.3s ease; /* Thêm hiệu ứng mượt mà khi chuyển màu */
+    outline: none;             /* Quan trọng: Bỏ viền đen/trắng mặc định của trình duyệt */
+    width: 45%;
+  }
+#addNFT {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Khoảng cách giữa các hàng dọc */
+    width: 100%;
+}
+
+/* Căn chỉnh 2 ô input trên cùng một hàng */
+.grid20 {
+    display: flex;
+    justify-content: space-between; /* Đẩy 2 phần tử về 2 phía */
+    width: 100%;
+    height: 35px;
+}
+.grid20 input, 
+.grid20 select {
+    width: 45%; 
+    padding: 10px;
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng chiều rộng */
+    border: 1px solid #cf0;
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+    transition: all 0.3s;
+}
+/* Nút Thêm chiếm 100% chiều rộng */
+#btnAdd {
+    width: 100%;
+    padding: 12px;
+    background-color: #cf0;
+    color: black;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+#btnAdd:hover {
+    box-shadow: 0 0 20px #cf0;
+    filter: brightness(1.1);
+}
+/* Hiệu ứng Glow khi click vào như bạn muốn */
+.grid20 input:focus, 
+.grid20 select:focus {
+    box-shadow: 0 0 12px #cf0;
+}
+
+/* Thẻ select cần chỉnh thêm một chút để đồng bộ chiều cao với input */
+.grid20 select {
+    height: 40px; /* Điều chỉnh số này cho khớp với input của bạn */
+    cursor: pointer;
+}
+#addNFT input:focus, 
+#addNFT select:focus {
+    border-color: #cf0;        /* Đổi màu viền thành #cf0 */
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.489); /* Đổ bóng nhẹ cùng tông màu #cf0 */
+    opacity: 0.7;
+  }
+#selectRarity{
+  border: 1px solid #cf0;
+  background-color: transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  padding: 2px;
+  color: #cf0;
+  padding-left: 5px;
+  display: flex;
+    outline: none;                 /* Bỏ viền xanh mặc định khi click */
+    cursor: pointer;
+    display: block;
+    width: fit-content;            /* Thu gọn vừa bằng chữ bên trong */
+}
+#selectRarity option{
+    background-color: #1b1b1b;
+    border: 1px solid #cf0;
+    font-size: 13px;
+    padding: 2px;
+    color: #cf0; 
+}
+#inventoryValue {
+  height: 10% ; /* Bắt buộc phải có chiều cao */
+  border: 1px solid rgb(255, 200, 47);
+  background-color: transparent;
+  border-radius: 5px;
+  padding: 5px;
+  display: flex;
+  color: rgb(255, 200, 47);
+  align-items: center;     /* Căn giữa theo chiều dọc */
+  justify-content: center; /* Căn giữa theo chiều ngang */
+  margin: 0;               /* Bỏ margin mặc định của h3 */
+  font-weight: bold;
+}
+/* Ngăn các thẻ con bên trong cản trở việc drop */
+.product-item {
+  cursor: grab;
+  border: 1px dashed #555;
+  margin-top: 5px;
+  padding: 4px;
+  background-color: #222;
+  border-radius: 5px;
+  user-select: none; /* Tránh việc bôi đen chữ khi đang kéo */
+}
+#marketList{
+    overflow-y: auto;
+}
+::-webkit-scrollbar {
+    width: 8px; /* Độ rộng thanh cuộn */
+}
+
+::-webkit-scrollbar-track {
+    background: transparent; /* Nền thanh cuộn trong suốt */
+    border: 1px solid #cf0;  /* Viền của nền màu xanh */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cf0;        /* Cây cuộn màu xanh neon */
+    border-radius: 10px;
+}
